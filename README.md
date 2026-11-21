@@ -20,7 +20,7 @@ command line. It does not contain a second implementation of the language rules.
   renamed program passes the compiler checker.
 - Context-aware completion for typed fields and visible declaration operands.
 - Support for typed layouts, including `layout`, `u8`, `i8`, `u16`, `i16`, `u32`,
-  `i32`, `i64` and `.field` access.
+  `i32`, `u64`, `i64` and `.field` access.
 - Support for bounded mediator views with fixed or dynamic extents.
 - English and Russian documentation.
 

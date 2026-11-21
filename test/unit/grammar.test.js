@@ -45,11 +45,11 @@ test("active fixed-width typed instructions are complete tokens", async () => {
         "cadd", "csub", "cmul", "cinc", "cdec", "and", "or", "xor",
         "div", "mod", "shl", "ushr",
     ];
-    const types = ["i8", "u8", "i16", "u16", "i32", "u32"];
+    const types = ["i8", "u8", "i16", "u16", "i32", "u32", "i64", "u64"];
     const typed = shared.flatMap((base) => types.map((type) => `${base}.${type}`));
     typed.push("shr.i8", "slt.i8", "ult.u8", "shr.i16", "slt.i16", "ult.u16");
-    typed.push("shr.i32", "slt.i32", "ult.u32");
-    assert.equal(typed.length, 129);
+    typed.push("shr.i32", "slt.i32", "ult.u32", "shr.i64", "slt.i64", "ult.u64");
+    assert.equal(typed.length, 172);
     for (const instruction of typed) {
         const tokens = await tokenize(instruction);
         assert.match(tokenScopes(tokens, instruction), /keyword\.other\.numeric\.rza/);
@@ -57,19 +57,22 @@ test("active fixed-width typed instructions are complete tokens", async () => {
             /variable\.other\.property\.rza/);
     }
     const layout = await tokenize(
-        "layout Pair: tag:u8, signed:i8, half:u16, word:i16, dword:i32, tail:u32");
+        "layout Pair: tag:u8, signed:i8, half:u16, word:i16, dword:i32, tail:u32, " +
+        "wide:i64, bits:u64");
     assert.match(tokenScopes(layout, "u16"), /support\.type\.primitive\.rza/);
     assert.match(tokenScopes(layout, "i16"), /support\.type\.primitive\.rza/);
     assert.match(tokenScopes(layout, "i32"), /support\.type\.primitive\.rza/);
     assert.match(tokenScopes(layout, "u32"), /support\.type\.primitive\.rza/);
+    assert.match(tokenScopes(layout, "i64"), /support\.type\.primitive\.rza/);
+    assert.match(tokenScopes(layout, "u64"), /support\.type\.primitive\.rza/);
 });
 
 test("inactive typed instruction pairs do not use numeric scopes", async () => {
     const inactive = [
-        "load.i64", "store.i64", "mov.i64", "add.i64", "load.u64",
         "shr.u8", "slt.u8", "ult.i8", "shr.u16", "slt.u16", "ult.i16",
-        "shr.u32", "slt.u32", "ult.i32", "ult", "loadb.u8", "loadb.u16",
-        "loadb.u32", "crc32c.i32", "print.i32", "cvt.i32", "add.f32",
+        "shr.u32", "slt.u32", "ult.i32", "shr.u64", "slt.u64", "ult.i64",
+        "ult", "loadb.u8", "loadb.u16", "loadb.u32", "loadb.u64",
+        "crc32c.i32", "print.i32", "cvt.i64", "cvt.u64", "add.f32", "add.f64",
     ];
     for (const instruction of inactive) {
         const tokens = await tokenize(instruction);
