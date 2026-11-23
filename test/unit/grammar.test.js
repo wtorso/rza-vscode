@@ -50,6 +50,27 @@ test("active fixed-width typed instructions are complete tokens", async () => {
     typed.push("shr.i8", "slt.i8", "ult.u8", "shr.i16", "slt.i16", "ult.u16");
     typed.push("shr.i32", "slt.i32", "ult.u32", "shr.i64", "slt.i64", "ult.u64");
     assert.equal(typed.length, 172);
+    const floating = [];
+    const floats = ["f32", "f64"];
+    const bases = ["mov", "load", "store", "add", "sub", "mul", "div",
+        "feq", "fne", "flt", "fle", "fgt", "fge"];
+    for (const base of bases) {
+        for (const type of floats) floating.push(`${base}.${type}`);
+    }
+    for (const float of floats) {
+        for (const type of types) {
+            floating.push(`cvt.${float}.${type}`, `cvt.${type}.${float}`);
+        }
+    }
+    floating.push("cvt.f64.f32", "cvt.f32.f64");
+    for (const [float, signed, unsigned] of [["f32", "i32", "u32"],
+            ["f64", "i64", "u64"]]) {
+        floating.push(`bitcast.${float}.${signed}`, `bitcast.${float}.${unsigned}`,
+            `bitcast.${signed}.${float}`, `bitcast.${unsigned}.${float}`);
+    }
+    assert.equal(floating.length, 68);
+    typed.push(...floating);
+    assert.equal(typed.length, 240);
     for (const instruction of typed) {
         const tokens = await tokenize(instruction);
         assert.match(tokenScopes(tokens, instruction), /keyword\.other\.numeric\.rza/);
@@ -58,7 +79,9 @@ test("active fixed-width typed instructions are complete tokens", async () => {
     }
     const layout = await tokenize(
         "layout Pair: tag:u8, signed:i8, half:u16, word:i16, dword:i32, tail:u32, " +
-        "wide:i64, bits:u64");
+        "wide:i64, bits:u64, single:f32, double:f64");
+    assert.match(tokenScopes(layout, "f32"), /support\.type\.primitive\.rza/);
+    assert.match(tokenScopes(layout, "f64"), /support\.type\.primitive\.rza/);
     assert.match(tokenScopes(layout, "u16"), /support\.type\.primitive\.rza/);
     assert.match(tokenScopes(layout, "i16"), /support\.type\.primitive\.rza/);
     assert.match(tokenScopes(layout, "i32"), /support\.type\.primitive\.rza/);
@@ -72,7 +95,9 @@ test("inactive typed instruction pairs do not use numeric scopes", async () => {
         "shr.u8", "slt.u8", "ult.i8", "shr.u16", "slt.u16", "ult.i16",
         "shr.u32", "slt.u32", "ult.i32", "shr.u64", "slt.u64", "ult.i64",
         "ult", "loadb.u8", "loadb.u16", "loadb.u32", "loadb.u64",
-        "crc32c.i32", "print.i32", "cvt.i64", "cvt.u64", "add.f32", "add.f64",
+        "crc32c.i32", "print.i32", "cvt.i64", "cvt.u64", "mod.f32", "mod.f64",
+        "cadd.f32", "feq.i32", "cvt.f32.f32", "cvt.i32.i64", "bitcast.f64.u32",
+        "mov.f16", "load.bf16", "cvt.f16.f32",
     ];
     for (const instruction of inactive) {
         const tokens = await tokenize(instruction);

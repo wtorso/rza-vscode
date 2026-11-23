@@ -1,0 +1,11 @@
+layout FloatPair: single:f32, double:f64
+res pair, field, FloatPair
+med pair_m, pair, field
+mov.f32 %r0, 0x3f800000
+add.f32 %r1, %r0, 0x40000000
+store.f32 [pair_m + 0].single, %r1
+cvt.f64.f32 %r2, %r1
+store.f64 [pair_m + 0].double, %r2
+bitcast.u64.f64 %r3, %r2
+print %r3
+ret

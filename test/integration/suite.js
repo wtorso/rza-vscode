@@ -201,4 +201,28 @@ describe("RZA extension", function () {
         await waitForDiagnostics(document.uri, (items) => items.length === 0 &&
             document.getText() === valid);
     });
+
+    it("accepts f32/f64 fields and conversions through the real language server", async () => {
+        const document = await vscode.workspace.openTextDocument(
+            path.join(workspace.fsPath, "float.rza"));
+        await vscode.window.showTextDocument(document);
+        const empty = waitForEmptyDiagnostics(document.uri);
+        await replaceDocument(document, document.getText() + "; floating point\n");
+        await empty;
+        assert.deepEqual(vscode.languages.getDiagnostics(document.uri), []);
+        for (const [field, type, offset] of [["single", "f32", "0"],
+                ["double", "f64", "8"]]) {
+            const selector = document.getText().indexOf(`.${field}`) + 1;
+            const position = document.positionAt(selector);
+            const hover = await vscode.commands.executeCommand(
+                "vscode.executeHoverProvider", document.uri, position);
+            assert.ok(hover.length > 0);
+            const contents = Array.isArray(hover[0].contents) ?
+                hover[0].contents : [hover[0].contents];
+            const markdown = contents.map((item) =>
+                typeof item === "string" ? item : item.value).join("\n");
+            assert.match(markdown, new RegExp(type));
+            assert.match(markdown, new RegExp(`offset ${offset}`));
+        }
+    });
 });
