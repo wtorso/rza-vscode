@@ -11,14 +11,16 @@ command line. It does not contain a second implementation of the language rules.
 
 ## Features
 
-- Highlighting for instructions, layouts, fields, numbers and comments.
+- Highlighting for instructions, layouts, fields, numbers and comments, including coptime
+  declarations and parameterized labels.
 - Diagnostics through the real `rez3asm --lsp` language server.
-- Hover for layouts, fields, frames, cells, mediators, and procedures.
-- Same-document go-to-definition and references with exact identifier ranges.
-- Prepare rename and checked rename for layouts, fields, frames, cells, mediators,
-  and procedures. Edits carry the document version and are returned only when the
-  renamed program passes the compiler checker.
-- Context-aware completion for typed fields and visible declaration operands.
+- Hover and same-document go-to-definition/references for named runtime values, coptime
+  declarations, block parameters, layouts, fields, frames, cells, mediators, and procedures,
+  with exact identifier ranges.
+- Prepare rename and checked rename for those same symbols. Edits carry the document version
+  and are returned only when the renamed program passes the compiler checker.
+- Context-aware completion for typed fields and visible declaration operands, including view
+  offsets and lengths.
 - Support for typed layouts with all fixed-width integers, `f32`, `f64`, and `.field` access.
 - Highlighting for the complete 240-spelling integer/floating matrix, including strict
   conversions and equal-width bitcasts. Floating immediates use exact-width hexadecimal
