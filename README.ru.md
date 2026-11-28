@@ -11,7 +11,7 @@ RZA — низкоуровневый язык с явным временем ж�
 
 ## Возможности
 
-- Подсветка инструкций, регистров, layouts, полей, чисел и комментариев.
+- Подсветка инструкций, layouts, полей, чисел и комментариев.
 - Диагностика через настоящий языковой сервер `rez3asm --lsp`.
 - Hover для layouts, полей, рамок, ячеек, медиаторов и процедур.
 - Go-to-definition и references внутри документа с точными диапазонами имён.
@@ -84,13 +84,13 @@ code --install-extension build/rza-0.6.0.vsix
 layout Entry: key:i64, value:i64
 res entries, field, Entry[2]
 med entries_m, entries, field
-mov %r0, 0
-mov %r1, 42
-store [entries_m + %r0].key, %r1
-store [entries_m + %r0].value, %r1
+mov index, 0
+mov answer, 42
+store [entries_m + index].key, answer
+store [entries_m + index].value, answer
 view entries_v_m, entries_m, 0, 1
-load %r2, [entries_v_m + 0].value
-print %r2
+load result, [entries_v_m + 0].value
+print result
 ret
 ```
 

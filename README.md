@@ -11,7 +11,7 @@ command line. It does not contain a second implementation of the language rules.
 
 ## Features
 
-- Highlighting for instructions, registers, layouts, fields, numbers and comments.
+- Highlighting for instructions, layouts, fields, numbers and comments.
 - Diagnostics through the real `rez3asm --lsp` language server.
 - Hover for layouts, fields, frames, cells, mediators, and procedures.
 - Same-document go-to-definition and references with exact identifier ranges.
@@ -85,13 +85,13 @@ the setting.
 layout Entry: key:i64, value:i64
 res entries, field, Entry[2]
 med entries_m, entries, field
-mov %r0, 0
-mov %r1, 42
-store [entries_m + %r0].key, %r1
-store [entries_m + %r0].value, %r1
+mov index, 0
+mov answer, 42
+store [entries_m + index].key, answer
+store [entries_m + index].value, answer
 view entries_v_m, entries_m, 0, 1
-load %r2, [entries_v_m + 0].value
-print %r2
+load result, [entries_v_m + 0].value
+print result
 ret
 ```
 

@@ -1,20 +1,20 @@
 layout Entry: key:i64, value:i64, half:u16, signed:i16
 res entries, field, Entry[2]
 med entries_m, entries, field
-mov %r0, 0
-mov %r1, 42
-store [entries_m + %r0].key, %r1
-store [entries_m + %r0].value, %r1
-load %r2, [entries_m + 0].value
-print %r2
-mov.i8 %r3, 0xff
-add.u8 %r4, %r0, 255
-mov.i16 %r5, 0x8000
-add.u16 %r6, %r0, 65535
-store.u16 [entries_m + 0].half, %r1
-store.i16 [entries_m + 0].signed, %r5
-print %r3
-print %r4
-print %r5
-print %r6
+mov idx, 0
+mov val, 42
+store [entries_m + idx].key, val
+store [entries_m + idx].value, val
+load out, [entries_m + 0].value
+print out
+mov.i8 byt, 0xff
+add.u8 sum, idx, 255
+mov.i16 s16, 0x8000
+add.u16 w16, idx, 65535
+store.u16 [entries_m + 0].half, val
+store.i16 [entries_m + 0].signed, s16
+print byt
+print sum
+print s16
+print w16
 ret
