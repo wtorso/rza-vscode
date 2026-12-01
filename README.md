@@ -54,12 +54,12 @@ npm run package
 code --install-extension build/rza-0.6.0.vsix
 ```
 
-Restart VS Code after installation.
+Reload the window after installation (`Developer: Reload Window`).
 
 ### From the source tree
 
 Copy or link this directory as `rza-0.6.0` in your VS Code extensions directory,
-run `npm ci` there, and restart VS Code. A symlink also works during development.
+run `npm ci` there, and reload the window. A symlink also works during development.
 When the extension is installed outside the source checkout, configure the
 compiler path explicitly as described below.
 
@@ -97,8 +97,8 @@ print result
 ret
 ```
 
-The index after a mediator is an element index, not a byte offset. The compiler
-computes the record size and field offsets. Invalid fields are shown as `STRUCT`
+This program prints `42`. The index after a mediator is an element index, not a byte offset.
+The compiler computes the record size and field offsets. Invalid fields are shown as `STRUCT`
 diagnostics by the real language server.
 
 `view entries_v_m, entries_m, 0, 1` creates a zero-copy bounded view of one
@@ -139,5 +139,3 @@ relax compiler rules.
 
 **Memory or host C concerns.** The compiler defines the behavior of `.rza`, but
 it does not make arbitrary host C safe.
-
-[Документация на русском](README.ru.md)
