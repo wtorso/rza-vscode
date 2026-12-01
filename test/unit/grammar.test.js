@@ -106,9 +106,9 @@ test("inactive typed instruction pairs do not use numeric scopes", async () => {
     }
 });
 
-test("coptime declarations and parameterized labels are recognized", async () => {
-    const declaration = await tokenize("coptime N:i64 = 40 + 2");
-    assert.match(tokenScopes(declaration, "coptime"), /keyword\.control\.coptime\.rza/);
+test("comptime declarations and parameterized labels are recognized", async () => {
+    const declaration = await tokenize("comptime N:i64 = 40 + 2");
+    assert.match(tokenScopes(declaration, "comptime"), /keyword\.control\.comptime\.rza/);
     assert.match(tokenScopes(declaration, "i64"), /support\.type\.primitive\.rza/);
     const label = await tokenize("loop(current, i):");
     assert.match(tokenScopes(label, "loop(current, i):"), /entity\.name\.label\.rza/);

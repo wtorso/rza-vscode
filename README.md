@@ -11,10 +11,10 @@ command line. It does not contain a second implementation of the language rules.
 
 ## Features
 
-- Highlighting for instructions, layouts, fields, numbers and comments, including coptime
+- Highlighting for instructions, layouts, fields, numbers and comments, including comptime
   declarations and parameterized labels.
 - Diagnostics through the real `rez3asm --lsp` language server.
-- Hover and same-document go-to-definition/references for named runtime values, coptime
+- Hover and same-document go-to-definition/references for named runtime values, comptime
   declarations, block parameters, layouts, fields, frames, cells, mediators, and procedures,
   with exact identifier ranges.
 - Prepare rename and checked rename for those same symbols. Edits carry the document version

@@ -5,7 +5,7 @@
   "patterns": [
     { "include": "#comments" },
     { "include": "#labels" },
-    { "include": "#coptimeDeclaration" },
+    { "include": "#comptimeDeclaration" },
     { "include": "#layoutDeclaration" },
     { "include": "#layoutTypes" },
     { "include": "#properties" },
@@ -26,9 +26,9 @@
       "name": "entity.name.label.rza",
       "match": "^\\s*([a-z_][a-z0-9_]*)(?:\\([^)]*\\))?:"
     },
-    "coptimeDeclaration": {
-      "name": "keyword.control.coptime.rza",
-      "match": "\\bcoptime\\b"
+    "comptimeDeclaration": {
+      "name": "keyword.control.comptime.rza",
+      "match": "\\bcomptime\\b"
     },
     "layoutDeclaration": {
       "match": "\\b(layout)\\s+([A-Z][A-Za-z0-9_]*)\\b",
