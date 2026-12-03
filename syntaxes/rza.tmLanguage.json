@@ -4,6 +4,7 @@
   "scopeName": "source.rza",
   "patterns": [
     { "include": "#comments" },
+    { "include": "#procedureDeclarations" },
     { "include": "#labels" },
     { "include": "#comptimeDeclaration" },
     { "include": "#layoutDeclaration" },
@@ -22,9 +23,16 @@
       "name": "comment.line.semicolon.rza",
       "match": ";.*$"
     },
+    "procedureDeclarations": {
+      "name": "entity.name.label.rza",
+      "match": "^\\s*(proc\\s+)[a-z_][a-z0-9_]*(?:\\([^)]*\\)){0,2}:",
+      "captures": {
+        "1": { "name": "keyword.control.flow.rza" }
+      }
+    },
     "labels": {
       "name": "entity.name.label.rza",
-      "match": "^\\s*([a-z_][a-z0-9_]*)(?:\\([^)]*\\))?:"
+      "match": "^\\s*([a-z_][a-z0-9_]*)(?:\\([^)]*\\)){0,2}:"
     },
     "comptimeDeclaration": {
       "name": "keyword.control.comptime.rza",

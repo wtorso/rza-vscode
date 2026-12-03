@@ -114,6 +114,26 @@ test("comptime declarations and parameterized labels are recognized", async () =
     assert.match(tokenScopes(label, "loop(current, i):"), /entity\.name\.label\.rza/);
 });
 
+test("procedure value signatures and optional global contracts are labels", async () => {
+    const headers = [
+        "proc p:",
+        "proc p():",
+        "proc p(a):",
+        "proc p(a)():",
+        "proc p(a)(input_m:ro):",
+        "proc p(input_m:ro):",
+    ];
+    for (const header of headers) {
+        const tokens = await tokenize(header);
+        assert.match(tokenScopes(tokens, "proc "), /keyword\.control\.flow\.rza/, header);
+        assert.match(tokenScopes(tokens, header.slice(5)), /entity\.name\.label\.rza/, header);
+    }
+    for (const call of ["call answer, add(left, right)", "call add(left, right)"]) {
+        const tokens = await tokenize(call);
+        assert.match(tokenScopes(tokens, "call"), /keyword\.control\.flow\.rza/);
+    }
+});
+
 test("instruction keywords inside comments remain comments", async () => {
     const tokens = await tokenize("; layout storeb await");
     assert.equal(tokens.length, 1);
