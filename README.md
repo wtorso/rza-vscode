@@ -1,7 +1,5 @@
 # RZA for VS Code
 
-[Русская версия](README.ru.md)
-
 RZA is a low-level language with explicit memory lifetimes and checked memory
 access. This extension adds syntax highlighting, compiler diagnostics, and
 language navigation to `.rza` files in Visual Studio Code.
@@ -26,7 +24,6 @@ command line. It does not contain a second implementation of the language rules.
   conversions and equal-width bitcasts. Floating immediates use exact-width hexadecimal
   representation literals rather than decimal floating syntax.
 - Support for bounded mediator views with fixed or dynamic extents.
-- English and Russian documentation.
 
 Each `.rza` file is a self-contained program without cross-file references, so
 navigation and rename stay within the current document. Labels are not included.

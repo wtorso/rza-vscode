@@ -22,7 +22,6 @@ test("VSIX contains production files and excludes development artifacts", async 
         "extension/language-configuration.json",
         "extension/package.json",
         "extension/readme.md",
-        "extension/README.ru.md",
         "extension/LICENSE.txt",
         "extension/node_modules/vscode-languageclient/package.json",
     ]) {
